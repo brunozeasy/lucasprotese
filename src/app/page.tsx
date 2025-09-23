@@ -191,9 +191,9 @@ export default function FunnelPage() {
       setCurrentStep(nextStep);
       
       // Rastrear mudança de step
-      trackEvent('visualizacao_etapa', {
-        numero_etapa: nextStep + 1,
-        nome_etapa: steps[nextStep]?.id || 'unknown'
+      trackEvent('funnel_step_view', {
+        step_number: nextStep + 1,
+        step_name: steps[nextStep]?.id || 'unknown'
       });
       
       // Scroll para o topo da página com delay para garantir que o step mudou
@@ -211,10 +211,10 @@ export default function FunnelPage() {
     console.log('Selected:', value);
     
     // Rastrear seleção de opção
-    trackEvent('opcao_selecionada', {
-      valor_opcao: value,
-      numero_etapa: currentStep + 1,
-      nome_etapa: steps[currentStep]?.id || 'unknown'
+    trackEvent('funnel_option_selected', {
+      option_value: value,
+      step_number: currentStep + 1,
+      step_name: steps[currentStep]?.id || 'unknown'
     });
     
     handleNext();
@@ -682,9 +682,9 @@ export default function FunnelPage() {
 
                 <button 
                   onClick={() => {
-                    trackEvent('clique_botao_compra', {
-                      texto_botao: currentStepData.buttonText,
-                      etapa: 'oferta_final'
+                    trackEvent('purchase_button_click', {
+                      button_text: currentStepData.buttonText,
+                      step: 'final_offer'
                     });
                     window.open('https://pay.kiwify.com.br/yPq3goS', '_blank');
                   }}
@@ -754,9 +754,9 @@ export default function FunnelPage() {
                 </h3>
                 <button 
                   onClick={() => {
-                    trackEvent('clique_botao_whatsapp', {
-                      texto_botao: 'Fale comigo no whatsapp',
-                      etapa: 'oferta_final'
+                    trackEvent('whatsapp_button_click', {
+                      button_text: 'Fale comigo no whatsapp',
+                      step: 'final_offer'
                     });
                     window.open('https://wa.me/5521985114390', '_blank');
                   }}
