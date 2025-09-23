@@ -174,8 +174,10 @@ export default function FunnelPage() {
   const handleNext = () => {
     if (currentStep < steps.length - 1) {
       setCurrentStep(currentStep + 1);
-      // Scroll para o topo da página
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      // Scroll para o topo da página com delay para garantir que o step mudou
+      setTimeout(() => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }, 100);
       // Ativar animação quando chegar na última etapa
       if (currentStep + 1 === 5) {
         setTimeout(() => setAnimateProgress(true), 500);

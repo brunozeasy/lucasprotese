@@ -9,9 +9,9 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: "Prótese Capilar Master",
-  description: "Aprenda a aplicar próteses capilares e fature mais de R$ 2.000 por dia trabalhando apenas 2 horas. Curso completo com mais de 40 aulas.",
+  description: "Descubra o segredo para se tornar um especialista em Prótese Capilar com o meu curso online abrangente. Com módulos cuidadosamente elaborados, você aprenderá desde as técnicas básicas até as avançadas, permitindo que alcance resultados excepcionais.",
   keywords: "prótese capilar, barbearia, curso, cabelo, aplicação, lucro",
-  authors: [{ name: "Daniele Benigno" }],
+  authors: [{ name: "Lucas Vinicius" }],
   viewport: "width=device-width, initial-scale=1",
 };
 
