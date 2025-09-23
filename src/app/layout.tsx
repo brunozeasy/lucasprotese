@@ -8,7 +8,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Lucas Barbearia - Próteses Capilares",
+  title: "Prótese Capilar Master",
   description: "Aprenda a aplicar próteses capilares e fature mais de R$ 2.000 por dia trabalhando apenas 2 horas. Curso completo com mais de 40 aulas.",
   keywords: "prótese capilar, barbearia, curso, cabelo, aplicação, lucro",
   authors: [{ name: "Daniele Benigno" }],

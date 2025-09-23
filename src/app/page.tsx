@@ -201,7 +201,7 @@ export default function FunnelPage() {
       </div>
 
       {/* Main Content */}
-      <div className="flex flex-col items-center justify-center min-h-screen pt-2">
+      <div className="flex flex-col items-center justify-center min-h-screen pt-20">
         <div className="text-center space-y-8 max-w-4xl mx-auto px-4">
 
           {/* Step 1: Main Offer */}
@@ -246,6 +246,18 @@ export default function FunnelPage() {
           {/* Step 2: Question */}
           {currentStep === 1 && (
             <>
+              {/* Logo */}
+              <div className="flex justify-center items-center -mt-28 mb-8">
+                <Image
+                  src="/img/logo.png"
+                  alt="Logo"
+                  width={520}
+                  height={520}
+                  className="h-40 w-auto object-contain"
+                  priority
+                />
+              </div>
+
               <h1 className="text-2xl md:text-3xl lg:text-4xl font-bold text-white leading-tight mb-6 md:mb-8">
                 Como você se sente hoje ?
               </h1>
@@ -266,6 +278,19 @@ export default function FunnelPage() {
           {/* Step 3: Prosthesis Question */}
           {currentStep === 2 && (
             <>
+
+             {/* Logo */}
+             <div className="flex justify-center items-center -mt-28 mb-8">
+                <Image
+                  src="/img/logo.png"
+                  alt="Logo"
+                  width={520}
+                  height={520}
+                  className="h-40 w-auto object-contain"
+                  priority
+                />
+              </div>
+              
               <h1 className="text-2xl md:text-3xl lg:text-4xl font-bold text-white leading-tight mb-6 md:mb-8">
                 Conhece o trabalho de Prótese Capilar?
               </h1>
@@ -436,6 +461,18 @@ export default function FunnelPage() {
           {/* Step 6: Complete Offer */}
           {currentStep === 5 && (
             <>
+              {/* Logo */}
+              <div className="flex justify-center items-center mt-20 mb-8">
+                <Image
+                  src="/img/logo.png"
+                  alt="Logo"
+                  width={520}
+                  height={520}
+                  className="h-40 w-auto object-contain"
+                  priority
+                />
+              </div>
+
               {/* Progress Section */}
               <div className="my-12">
                 <h2 className="text-3xl md:text-2xl font-bold text-white mb-8 text-center">
@@ -567,7 +604,6 @@ export default function FunnelPage() {
 
                 <div className="space-y-3">
                   {[
-                    'Assim que entra já tem acesso a mais de 40 aulas.',
                     'As aulas adicionadas a plataforma durante o ano, você não paga nada a mais.',
                     'Atualização de aulas com novas tendências.',
                     'Estratégias para vender.',
@@ -577,9 +613,7 @@ export default function FunnelPage() {
                     <div key={index} className="flex items-start space-x-3">
                       <span className="text-green-500 text-lg mt-1">✓</span>
                       <p className="text-white text-sm md:text-base">
-                        {benefit.includes('mais de 40 aulas') ? (
-                          <>Assim que entra já tem acesso a <span className="text-yellow-400 font-bold">mais de 40 aulas</span>.</>
-                        ) : benefit.includes('aulas adicionadas') ? (
+                        { benefit.includes('aulas adicionadas') ? (
                           <>As <span className="text-yellow-400 font-bold">aulas adicionadas</span> a plataforma durante o ano, você <span className="text-yellow-400 font-bold">não paga nada a mais</span>.</>
                         ) : benefit.includes('novas tendências') ? (
                           <>Atualização de aulas com <span className="text-yellow-400 font-bold">novas tendências</span>.</>
@@ -670,9 +704,7 @@ export default function FunnelPage() {
                     </div>
                   </div>
                 </div>
-              </div>
-
-               
+              </div>     
 
               
               </div>
