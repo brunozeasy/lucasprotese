@@ -4,6 +4,13 @@ import { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import OptionButton from '@/components/OptionButton';
 
+// Declare gtag function for TypeScript
+declare global {
+  interface Window {
+    gtag: (...args: any[]) => void;
+  }
+}
+
 export default function FunnelPage() {
   const [currentStep, setCurrentStep] = useState(0);
   const [timeLeft, setTimeLeft] = useState(24 * 60 * 60); // 24 horas em segundos
@@ -171,15 +178,30 @@ export default function FunnelPage() {
     }
   ];
 
+  // Função para rastrear eventos do Google Analytics
+  const trackEvent = (eventName: string, parameters?: any) => {
+    if (typeof window !== 'undefined' && window.gtag) {
+      window.gtag('event', eventName, parameters);
+    }
+  };
+
   const handleNext = () => {
     if (currentStep < steps.length - 1) {
-      setCurrentStep(currentStep + 1);
+      const nextStep = currentStep + 1;
+      setCurrentStep(nextStep);
+      
+      // Rastrear mudança de step
+      trackEvent('funnel_step_view', {
+        step_number: nextStep + 1,
+        step_name: steps[nextStep]?.id || 'unknown'
+      });
+      
       // Scroll para o topo da página com delay para garantir que o step mudou
       setTimeout(() => {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }, 100);
       // Ativar animação quando chegar na última etapa
-      if (currentStep + 1 === 5) {
+      if (nextStep === 5) {
         setTimeout(() => setAnimateProgress(true), 500);
       }
     }
@@ -187,6 +209,14 @@ export default function FunnelPage() {
 
   const handleOptionSelect = (value: string) => {
     console.log('Selected:', value);
+    
+    // Rastrear seleção de opção
+    trackEvent('funnel_option_selected', {
+      option_value: value,
+      step_number: currentStep + 1,
+      step_name: steps[currentStep]?.id || 'unknown'
+    });
+    
     handleNext();
   };
 
@@ -651,7 +681,13 @@ export default function FunnelPage() {
                 </div>
 
                 <button 
-                  onClick={() => window.open('https://pay.kiwify.com.br/yPq3goS', '_blank')}
+                  onClick={() => {
+                    trackEvent('purchase_button_click', {
+                      button_text: currentStepData.buttonText,
+                      step: 'final_offer'
+                    });
+                    window.open('https://pay.kiwify.com.br/yPq3goS', '_blank');
+                  }}
                   className="relative w-full h-12 md:h-14 lg:h-16 bg-green-500 hover:bg-green-400 text-white font-bold text-base md:text-lg lg:text-xl px-4 md:px-6 py-3 rounded-lg transition-all duration-300 transform hover:scale-105 shadow-lg mb-4"
                 >
                   {currentStepData.buttonText}
@@ -717,7 +753,13 @@ export default function FunnelPage() {
                   Ainda não tem certeza?
                 </h3>
                 <button 
-                  onClick={() => window.open('https://wa.me/5521985114390', '_blank')}
+                  onClick={() => {
+                    trackEvent('whatsapp_button_click', {
+                      button_text: 'Fale comigo no whatsapp',
+                      step: 'final_offer'
+                    });
+                    window.open('https://wa.me/5521985114390', '_blank');
+                  }}
                   className="w-full mb-28 bg-yellow-400 hover:bg-yellow-300 text-gray-900 font-bold py-3 px-6 rounded-lg text-base md:text-lg transition-all duration-300"
                 >
                   Fale comigo no whatsapp
