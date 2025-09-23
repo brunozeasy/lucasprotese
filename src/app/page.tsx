@@ -209,7 +209,7 @@ export default function FunnelPage() {
           {/* Step 1: Main Offer */}
           {currentStep === 0 && (
             <>
-              <h1 className="text-4xl md:text-4xl lg:text-6xl font-bold text-white leading-tight">
+              <h1 className="text-3xl md:text-4xl lg:text-6xl font-bold text-white leading-tight mb-3">
                 VOCÊ ESTÁ PRONTO PARA TRANSFORMAR SUA CARREIRA E ALCANÇAR A{' '}
                 <span className="text-yellow-400">LIBERDADE FINANCEIRA?</span>
               </h1>
