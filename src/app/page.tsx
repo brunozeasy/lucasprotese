@@ -113,34 +113,13 @@ export default function FunnelPage() {
       progress: 33
     },
     {
-      id: 'question',
-      title: 'Como você se sente hoje ? 👇',
-      options: [
-        { text: 'trabalhando muito e sem tempo e pouco dinheiro', value: 'overworked' },
-        { text: 'Não tenho muitos clientes, ganho pouco e gostaria de investir pouco', value: 'few_clients' },
-        { text: 'Eu quero aprender até o final do ano', value: 'want_to_learn' }
-      ],
-      progress: 50
-    },
-    {
       id: 'prosthesis-question',
       title: 'Conhece o trabalho de Prótese Capilar?',
       options: [
         { text: 'Sim, e quero aprender as suas técnicas', value: 'knows_and_wants' },
         { text: 'Não, sempre tive preconceito', value: 'prejudiced' }
       ],
-      progress: 60
-    },
-    {
-      id: 'presentation',
-      title: 'Prazer, sou Lucas Vinicius...',
-      subtitle: '',
-      description: 'Barbeiro a mais de 6 anos, ajudando pessoas a realizarem o sonho de trabalhar com Prótese capilar com mais de 500 alunos ativos',
-      message: 'E tenho certeza de quando você investir nesse curso on-line, a primeira coisa que você vai dizer é " Porque eu não fiz isso antes". Então se você sente que a prótese é pra você, invista.',
-      earnings: 'Que em uma aplicação você pode ganhar por volta de 800 a 1000 só de lucro.',
-      location: 'Independente se você tem uma barbearia de bairro ou centro.',
-      buttonText: 'continuar',
-      progress: 80
+      progress: 50
     },
     {
       id: 'master-course',
@@ -156,7 +135,7 @@ export default function FunnelPage() {
         'Grupo de Networking'
       ],
       buttonText: 'Continuar',
-      progress: 90
+      progress: 75
     },
     {
       id: 'offer',
@@ -201,7 +180,7 @@ export default function FunnelPage() {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }, 100);
       // Ativar animação quando chegar na última etapa
-      if (nextStep === 5) {
+      if (nextStep === 3) {
         setTimeout(() => setAnimateProgress(true), 500);
       }
     }
@@ -275,40 +254,8 @@ export default function FunnelPage() {
             </>
           )}
 
-          {/* Step 2: Question */}
+          {/* Step 2: Prosthesis Question */}
           {currentStep === 1 && (
-            <>
-              {/* Logo */}
-              <div className="flex justify-center items-center -mt-28 mb-8">
-                <Image
-                  src="/img/logo.png"
-                  alt="Logo"
-                  width={520}
-                  height={520}
-                  className="h-40 w-auto object-contain"
-                  priority
-                />
-              </div>
-
-              <h1 className="text-2xl md:text-3xl lg:text-4xl font-bold text-white leading-tight mb-6 md:mb-8">
-                Como você se sente hoje ?
-              </h1>
-
-              <div className="space-y-3 md:space-y-4 max-w-2xl mx-auto">
-                {currentStepData.options?.map((option, index) => (
-                  <OptionButton
-                    key={index}
-                    text={option.text}
-                    onClick={() => handleOptionSelect(option.value)}
-                    index={index}
-                  />
-                ))}
-              </div>
-            </>
-          )}
-
-          {/* Step 3: Prosthesis Question */}
-          {currentStep === 2 && (
             <>
 
              {/* Logo */}
@@ -340,69 +287,8 @@ export default function FunnelPage() {
             </>
           )}
 
-          {/* Step 4: Presentation */}
-          {currentStep === 3 && (
-            <>
-              {/* Profile Image */}
-              <div className="mb-8 flex justify-center">
-                <div className="max-w-md rounded-lg overflow-hidden mt-14">
-                  <Image
-                    src="/img/instagram.jpeg"
-                    alt="Lucas Vinicius - Barbeiro especialista em próteses capilares"
-                    width={400}
-                    height={300}
-                    className="w-full h-auto object-cover rounded-lg mx-auto"
-                    priority
-                  />
-                </div>
-              </div>
-
-              <h1 className="mt-10 text-xl md:text-3xl lg:text-4xl font-bold text-yellow-400 md:mb-6">
-                {currentStepData.title}
-              </h1>
-
-              <div className="space-y-4 md:space-y-6 text-left max-w-3xl mx-auto">
-                <p className="text-lg md:text-xl text-white">
-                  <span className="font-bold">{currentStepData.subtitle}</span>
-                </p>
-
-                <p className="text-base md:text-lg text-white leading-relaxed">
-                  {currentStepData.description}
-                </p>
-
-                <p className="text-base md:text-lg text-white leading-relaxed">
-                  {currentStepData.message}
-                </p>
-
-                <p className="text-base md:text-lg text-yellow-400 font-bold">
-                  {currentStepData.earnings}
-                </p>
-
-                <p className="text-base md:text-lg text-white">
-                  {currentStepData.location}
-                </p>
-              </div>
-
-              <button
-                onClick={handleNext}
-                className="relative w-full mt-6 md:mt-8 mb-28  md:mb-12 h-12 md:h-14 lg:h-16
-                bg-yellow-400 
-                rounded-xl 
-                font-semibold text-gray-900
-                text-base md:text-lg lg:text-xl
-                px-4 md:px-6 py-3
-                shadow-[0_6px_0_0_#b58900] md:shadow-[0_8px_0_0_#b58900]
-                hover:translate-y-1 hover:shadow-[0_4px_0_0_#b58900] md:hover:shadow-[0_6px_0_0_#b58900] 
-                active:translate-y-2 active:shadow-[0_2px_0_0_#b58900] md:active:shadow-[0_4px_0_0_#b58900]
-                transition-all duration-150"
-              >
-                {currentStepData.buttonText}
-              </button>
-            </>
-          )}
-
-          {/* Step 5: Master Course */}
-          {currentStep === 4 && (
+          {/* Step 3: Master Course */}
+          {currentStep === 2 && (
             <>
               {/* Main Title */}
 
@@ -490,8 +376,8 @@ export default function FunnelPage() {
             </>
           )}
 
-          {/* Step 6: Complete Offer */}
-          {currentStep === 5 && (
+          {/* Step 4: Complete Offer */}
+          {currentStep === 3 && (
             <>
               {/* Logo */}
               <div className="flex justify-center items-center mt-20 mb-8">
